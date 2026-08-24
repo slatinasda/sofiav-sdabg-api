@@ -26,6 +26,12 @@ foreach($youtube_feed_xml->entry as $item) {
     continue;
   }
 
+  $link = (string)$item->link->attributes()->href;
+  if (strpos($link, '/shorts/') !== false) {
+    // Skip channel Shorts
+    continue;
+  }
+
   $media_group = $item->children('media', true);
   $thumbnail = (string)$media_group->group->thumbnail->attributes()->url;
   $description = (string)$media_group->group->description;
@@ -35,7 +41,7 @@ foreach($youtube_feed_xml->entry as $item) {
 
   $latest_feeds[] = [
     'title' => $title,
-    'link' => (string)$item->link->attributes()->href,
+    'link' => $link,
     'videoId' => $video_id,
     'thumbnail' => $thumbnail,
     'description' => $description,

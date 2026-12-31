@@ -27,10 +27,6 @@ foreach($youtube_feed_xml->entry as $item) {
   }
 
   $link = (string)$item->link->attributes()->href;
-  if (strpos($link, '/shorts/') !== false) {
-    // Skip channel Shorts
-    continue;
-  }
 
   $media_group = $item->children('media', true);
   $thumbnail = (string)$media_group->group->thumbnail->attributes()->url;
